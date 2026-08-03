@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>دعوة زفاف</title>
+<meta name="description" content="دعوة زفاف إلكترونية" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="locked">
+
+  <!-- ═══════════ زخارف مشتركة (محراب، أطر، فواصل) ═══════════ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- إطار محراب زخرفي: قوس مدبب محاط بخطوط هندسية متكررة -->
+      <g id="mihrabArch">
+        <path d="M4,140 V54 C4,26 26,4 60,4 C94,4 116,26 116,54 V140" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M16,140 V56 C16,34 34,16 60,16 C86,16 104,34 104,56 V140" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+        <circle cx="60" cy="30" r="3" fill="currentColor"/>
+        <path d="M60,4 L60,-6 M50,-2 L70,-2" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+      </g>
+      <!-- زهرة نجمية ثمانية (نمط هندسي إسلامي) — تُستعمل كفاصل وكختم -->
+      <g id="starFlower">
+        <path fill="currentColor" d="M22,0 L27,15 L44,15 L30,25 L35,40 L22,31 L9,40 L14,25 L0,15 L17,15 Z"/>
+      </g>
+      <!-- غصن ورقي رفيع منحنٍ -->
+      <g id="sprig" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M0,0 C20,-4 40,-2 58,6" stroke-width="1.6"/>
+        <path d="M10,-1 C13,-9 20,-12 26,-10" stroke-width="1.2"/>
+        <path d="M24,2 C27,-6 34,-9 40,-7" stroke-width="1.2"/>
+        <path d="M38,5 C40,-3 47,-6 53,-4" stroke-width="1.2"/>
+      </g>
+      <!-- شعار توأمة الاسمين: حرفان متشابكان ضمن إطار دائري -->
+      <g id="monogram">
+        <circle cx="0" cy="0" r="34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="28" fill="none" stroke="currentColor" stroke-width=".75" opacity=".6"/>
+        <text x="0" y="10" text-anchor="middle" font-family="'Aref Ruqaa',serif" font-size="30" fill="currentColor" id="monoText">و</text>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ═══════════ بوابة الدخول: مغلّف مختوم بختم زهرة نجمية ═══════════ -->
+  <div id="gate" role="button" tabindex="0" aria-label="المسوا لفتح الدعوة">
+    <div class="gate__glow" aria-hidden="true"></div>
+
+    <div class="envelope" id="envelope" aria-hidden="true">
+      <div class="envelope__shadow"></div>
+      <div class="envelope__back"></div>
+      <div class="envelope__card">
+        <svg class="envelope__card-orn" viewBox="0 0 120 60" aria-hidden="true">
+          <use href="#sprig" x="10" y="46" width="60" height="30" transform="scale(1,-1) translate(0,-92)"/>
+          <use href="#sprig" x="50" y="14"/>
+        </svg>
+        <p class="envelope__card-txt" id="gateNames">سلمى <span>&amp;</span> يوسف</p>
+        <p class="envelope__card-sub">دعوة زفاف</p>
+      </div>
+      <div class="envelope__flap"></div>
+      <div class="envelope__front"></div>
+      <button class="envelope__seal" id="sealBtn" aria-hidden="true" tabindex="-1">
+        <svg viewBox="0 0 44 40"><use href="#starFlower"/></svg>
+      </button>
+    </div>
+
+    <div class="gate__hint" id="gateHint">
+      <span class="gate__hint-ar">المسوا لفتح الدعوة</span>
+      <span class="gate__hint-sub">دعوة خاصة تنتظركم</span>
+    </div>
+  </div>
+
+  <!-- ═══════════ محتوى الدعوة ═══════════ -->
+  <main id="site" aria-hidden="true">
+
+    <section class="hero" id="heroSec">
+      <div class="hero__frame" aria-hidden="true">
+        <svg class="hero__arch hero__arch--r" viewBox="0 0 120 144"><use href="#mihrabArch"/></svg>
+        <svg class="hero__arch hero__arch--l" viewBox="0 0 120 144"><use href="#mihrabArch"/></svg>
+      </div>
+
+      <p class="hero__bism rv">بسم الله الرحمن الرحيم</p>
+
+      <p class="hero__welcome rv">
+        <svg class="hero__sprig hero__sprig--r" viewBox="0 0 58 14"><use href="#sprig"/></svg>
+        بمشيئة الله نتشرف بدعوتكم لحضور حفل زفافنا
+        <svg class="hero__sprig hero__sprig--l" viewBox="0 0 58 14"><use href="#sprig" transform="scale(-1,1) translate(-58,0)"/></svg>
+      </p>
+
+      <h1 class="hero__names rv">
+        <span class="hero__name" id="brideName">سلمى</span>
+        <svg class="hero__amp" viewBox="0 0 68 68" aria-hidden="true"><use href="#monogram"/></svg>
+        <span class="hero__name" id="groomName">يوسف</span>
+      </h1>
+
+      <p class="hero__together rv">وعائلتاهما الكريمتان</p>
+
+      <div class="hero__date rv" id="heroDate">
+        <span class="hero__date-line" aria-hidden="true"></span>
+        <p class="hero__date-ar" id="dateAr">مساء الخميس، ١٢ ذو القعدة ١٤٤٨ هـ الموافق ١٩ مارس ٢٠٢٧</p>
+        <p class="hero__date-time" id="timeAr">الساعة السابعة والنصف مساءً</p>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="countdown" id="countdownSec">
+      <svg class="divider" viewBox="0 0 200 20" aria-hidden="true"><use href="#starFlower" transform="translate(78,-10) scale(.9)"/></svg>
+      <p class="countdown__lbl rv">تبقّى على الفرح</p>
+      <div class="countdown__grid rv" id="countdownGrid">
+        <div class="countdown__cell"><span id="cdDays">00</span><small>يوم</small></div>
+        <div class="countdown__cell"><span id="cdHours">00</span><small>ساعة</small></div>
+        <div class="countdown__cell"><span id="cdMins">00</span><small>دقيقة</small></div>
+        <div class="countdown__cell"><span id="cdSecs">00</span><small>ثانية</small></div>
+      </div>
+    </section>
+
+    <section class="details">
+      <svg class="divider" viewBox="0 0 200 20" aria-hidden="true"><use href="#starFlower" transform="translate(78,-10) scale(.9)"/></svg>
+      <div class="details__card rv">
+        <span class="details__ico" aria-hidden="true">◈</span>
+        <h2 id="venueName">قاعة الأصالة</h2>
+        <p id="venueAddr">مسقط، عمان</p>
+        <a class="details__btn" id="mapBtn" href="#" target="_blank" rel="noopener">فتح الموقع على الخريطة</a>
+      </div>
+    </section>
+
+    <section class="families">
+      <svg class="divider" viewBox="0 0 200 20" aria-hidden="true"><use href="#starFlower" transform="translate(78,-10) scale(.9)"/></svg>
+      <div class="family rv" id="brideParents">
+        <p class="family__label">أهل العروس</p>
+        <p class="family__name" id="brideParentsName">السيّد / اسم والد العروس وعائلته الكريمة</p>
+      </div>
+      <div class="families__heart" aria-hidden="true">
+        <svg viewBox="0 0 44 40" width="26" height="24"><use href="#starFlower"/></svg>
+      </div>
+      <div class="family rv" id="groomParents">
+        <p class="family__label">أهل العريس</p>
+        <p class="family__name" id="groomParentsName">السيّد / اسم والد العريس وعائلته الكريمة</p>
+      </div>
+    </section>
+
+    <section class="rsvp">
+      <svg class="divider" viewBox="0 0 200 20" aria-hidden="true"><use href="#starFlower" transform="translate(78,-10) scale(.9)"/></svg>
+      <p class="rsvp__txt rv">يسعدنا تأكيد حضوركم</p>
+      <div class="rsvp__actions rv">
+        <a class="rsvp__btn rsvp__btn--wa" id="waBtn" href="#" target="_blank" rel="noopener">تأكيد عبر واتساب</a>
+        <button class="rsvp__btn rsvp__btn--cal" id="calBtn" type="button">إضافة إلى التقويم</button>
+      </div>
+    </section>
+
+    <footer class="closing">
+      <svg class="closing__orn" viewBox="0 0 44 40" width="30" height="28" aria-hidden="true"><use href="#starFlower"/></svg>
+      <p class="rv">بارك الله لهما وبارك عليهما وجمع بينهما في خير</p>
+    </footer>
+
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
